@@ -1,0 +1,20 @@
+@UserService_HostAddress = http://localhost:5083
+
+### Register
+POST {{UserService_HostAddress}}/api/user/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "role": "User"
+}
+
+### Login
+POST {{UserService_HostAddress}}/api/user/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
