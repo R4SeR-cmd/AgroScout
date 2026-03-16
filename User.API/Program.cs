@@ -48,8 +48,10 @@ builder.Services.AddIdentityServer(options =>
     .AddInMemoryApiScopes(IdentityServerConfig.ApiScopes)
     .AddInMemoryClients(IdentityServerConfig.Clients)
     .AddAspNetIdentity<User.DAL.Entity.User>()
-    .AddProfileService<AgroScoutProfileService>()
+    .AddProfileService<ProfileService>()
     .AddDeveloperSigningCredential();
+
+builder.Services.AddLocalApiAuthentication();
 
 // Authentication (JWT from IdentityServer)
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -61,8 +63,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         options.ConfigurationManager = new JwtConfigurationManager(authority);
         options.TokenValidationParameters = new TokenValidationParameters
         {
-            ValidIssuers = new[] { authority, "http://localhost:5190", "https://localhost:7028" },
-            ValidAudiences = new[] { IdentityServerConfig.AgroScoutApiScope, $"{authority.TrimEnd('/')}/resources", "http://localhost:5190/resources", "https://localhost:7028/resources" },
+            ValidIssuers = new[] { authority, "http://localhost:5190", "https://localhost:7028", "http://localhost:8080", "http://127.0.0.1:8080", "http://localhost:6000" },
+            ValidAudiences = new[] { IdentityServerConfig.AgroScoutApiScope, $"{authority.TrimEnd('/')}/resources", "http://localhost:5190/resources", "https://localhost:7028/resources", "http://localhost:8080/resources", "http://127.0.0.1:8080/resources", "http://localhost:6000/resources" },
             ValidateIssuer = true,
             ValidateAudience = true
         };

@@ -42,7 +42,15 @@ public sealed class JwtConfigurationManager : IConfigurationManager<OpenIdConnec
         if (_config != null && !_needsRefresh)
             return _config;
 
-        var discovery = await _httpClient.GetFromJsonAsync<DiscoveryResult>(_discoveryEndpoint, cancel)
+        using var response = await _httpClient.GetAsync(_discoveryEndpoint, cancel);
+        if (!response.IsSuccessStatusCode)
+        {
+            var body = await response.Content.ReadAsStringAsync(cancel);
+            throw new InvalidOperationException(
+                $"Discovery endpoint returned {(int)response.StatusCode}: {body}");
+        }
+
+        var discovery = await response.Content.ReadFromJsonAsync<DiscoveryResult>(cancel)
             ?? throw new InvalidOperationException("Discovery response was null");
 
         if (string.IsNullOrEmpty(discovery.JwksUri))

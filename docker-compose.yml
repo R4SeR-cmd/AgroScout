@@ -5,16 +5,36 @@ services:
       context: .
       dockerfile: User.API/Dockerfile
     ports:
-      - "6000:8080"
+      - "8080:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://0.0.0.0:8080
       - ConnectionStrings__UserDatabase=Host=user_postgres;Port=5432;Database=agroscout_users;Username=postgres;Password=Rasher
-      - IdentityServer__Authority=http://localhost:6000
+      - IdentityServer__Authority=http://127.0.0.1:8080
       - IdentityServer__ClientId=agroscout.client
       - IdentityServer__ClientSecret=agroscout-secret
     depends_on:
       - user_postgres
+    networks:
+      default:
+        aliases:
+          - authservice
+
+  post.api:
+    image: ${DOCKER_REGISTRY-}postapi
+    build:
+      context: .
+      dockerfile: Post.API/Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+      - ConnectionStrings__PostDatabase=Host=post_postgres;Port=5432;Database=agroscout_posts;Username=postgres;Password=Rasher
+      - Authentication__Authority=http://authservice:8080
+    depends_on:
+      - post_postgres
+      - user.api
         
   user_postgres:
     image: postgres:16-alpine
@@ -26,6 +46,17 @@ services:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
+
+  post_postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Rasher
+      POSTGRES_DB: agroscout_posts
+    ports:
+      - "5433:5432"
+    volumes:
+      - post-postgres-data:/var/lib/postgresql/data
 
   # geo_app:
   #       image: ${DOCKER_REGISTRY-}geoapi
@@ -48,6 +79,7 @@ services:
 
 volumes:
   postgres-data:
+  post-postgres-data:
 
 
 

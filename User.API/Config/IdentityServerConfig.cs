@@ -18,7 +18,8 @@ public static class IdentityServerConfig
     public static IEnumerable<ApiScope> ApiScopes =>
         new List<ApiScope>
         {
-            new ApiScope(AgroScoutApiScope, "AgroScout API")
+            new ApiScope(AgroScoutApiScope, "AgroScout API"),
+            new ApiScope(IdentityServerConstants.LocalApi.ScopeName)
         };
 
     public static IEnumerable<Client> Clients =>
@@ -35,7 +36,8 @@ public static class IdentityServerConfig
                     IdentityServerConstants.StandardScopes.OpenId,
                     IdentityServerConstants.StandardScopes.Profile,
                     "role",
-                    AgroScoutApiScope
+                    AgroScoutApiScope,
+                    IdentityServerConstants.LocalApi.ScopeName
                 }
             },
             new Client
@@ -49,7 +51,8 @@ public static class IdentityServerConfig
                     IdentityServerConstants.StandardScopes.OpenId,
                     IdentityServerConstants.StandardScopes.Profile,
                     "role",
-                    AgroScoutApiScope
+                    AgroScoutApiScope,
+                    IdentityServerConstants.LocalApi.ScopeName
                 }
             }
         };

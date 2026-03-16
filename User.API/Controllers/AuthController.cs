@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Duende.IdentityServer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using User.API.Services;
@@ -44,7 +44,7 @@ public class AuthController : ControllerBase
         });
     }
 
-	[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+	[Authorize(Policy = IdentityServerConstants.LocalApi.PolicyName)]
 	[HttpGet("me")]
 	public IActionResult Me()
 	{

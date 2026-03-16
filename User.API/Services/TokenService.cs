@@ -28,7 +28,7 @@ public class TokenService
             ["password"] = password,
             ["client_id"] = clientId,
             ["client_secret"] = clientSecret,
-            ["scope"] = "openid profile role agroscout.api"
+            ["scope"] = "openid profile role agroscout.api IdentityServerApi"
         });
 
         var response = await client.SendAsync(request, ct);
