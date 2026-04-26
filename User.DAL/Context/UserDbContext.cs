@@ -17,6 +17,14 @@ public class UserDbContext : IdentityDbContext<User.DAL.Entity.User, IdentityRol
 
         modelBuilder.Entity<User.DAL.Entity.User>(entity =>
         {
+            entity.Property(u => u.FirstName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(u => u.LastName)
+                .IsRequired()
+                .HasMaxLength(100);
+
             entity.Property(u => u.Role)
                 .IsRequired()
                 .HasMaxLength(64);

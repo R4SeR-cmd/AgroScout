@@ -9,4 +9,7 @@ public record PostResponse
     public double Latitude { get; init; }
     public double Longitude { get; init; }
     public DateTime CreatedAt { get; init; }
+    public bool IsVerified { get; init; }
+    public int TrustScore { get; init; }
+    public int ExpertConfirmationCount { get; init; }
 }

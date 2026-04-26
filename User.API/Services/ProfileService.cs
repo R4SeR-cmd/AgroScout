@@ -24,10 +24,18 @@ public class ProfileService : IProfileService
         var roles = await _userManager.GetRolesAsync(user);
         var role = roles.FirstOrDefault() ?? user.Role;
 
+        var fullName = $"{user.FirstName} {user.LastName}".Trim();
+
         var claims = new List<Claim>
         {
             new("role", role),
-            new(ClaimTypes.Role, role)
+            new(ClaimTypes.Role, role),
+            new("given_name", user.FirstName),
+            new("family_name", user.LastName),
+            new("name", string.IsNullOrEmpty(fullName) ? user.Email ?? user.UserName ?? "" : fullName),
+            new(ClaimTypes.GivenName, user.FirstName),
+            new(ClaimTypes.Surname, user.LastName),
+            new(ClaimTypes.Name, string.IsNullOrEmpty(fullName) ? user.Email ?? user.UserName ?? "" : fullName),
         };
 
         context.IssuedClaims.AddRange(claims);

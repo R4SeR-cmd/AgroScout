@@ -1,16 +1,25 @@
+# Збірка .NET тягне образи з MCR. Якщо EOF до mcr.microsoft.com — спробуйте іншу мережу/VPN/DNS,
+# або задайте в .env (або в PowerShell перед збіркою):
+#   DOTNET_ASPNET_IMAGE=mcr.microsoft.com/dotnet/aspnet:8.0-bookworm-slim
+#   DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:8.0-bookworm
+# або зеркало/копію образів (docker pull на іншій мережі → docker save/load).
 services:
   user.api:
     image: ${DOCKER_REGISTRY-}userapi
     build:
       context: .
       dockerfile: User.API/Dockerfile
+      args:
+        DOTNET_ASPNET_IMAGE: ${DOTNET_ASPNET_IMAGE:-mcr.microsoft.com/dotnet/aspnet:8.0}
+        DOTNET_SDK_IMAGE: ${DOTNET_SDK_IMAGE:-mcr.microsoft.com/dotnet/sdk:8.0}
     ports:
       - "8080:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://0.0.0.0:8080
       - ConnectionStrings__UserDatabase=Host=user_postgres;Port=5432;Database=agroscout_users;Username=postgres;Password=Rasher
-      - IdentityServer__Authority=http://127.0.0.1:8080
+      # 127.0.0.1 у контейнері — сам контейнер; інші сервіси ходять на authservice:8080. Issuer токена має збігатися.
+      - IdentityServer__Authority=http://authservice:8080
       - IdentityServer__ClientId=agroscout.client
       - IdentityServer__ClientSecret=agroscout-secret
     depends_on:
@@ -25,6 +34,9 @@ services:
     build:
       context: .
       dockerfile: Post.API/Dockerfile
+      args:
+        DOTNET_ASPNET_IMAGE: ${DOTNET_ASPNET_IMAGE:-mcr.microsoft.com/dotnet/aspnet:8.0}
+        DOTNET_SDK_IMAGE: ${DOTNET_SDK_IMAGE:-mcr.microsoft.com/dotnet/sdk:8.0}
     ports:
       - "8081:8080"
     environment:
@@ -32,10 +44,48 @@ services:
       - ASPNETCORE_URLS=http://0.0.0.0:8080
       - ConnectionStrings__PostDatabase=Host=post_postgres;Port=5432;Database=agroscout_posts;Username=postgres;Password=Rasher
       - Authentication__Authority=http://authservice:8080
+      - AiService__BaseUrl=http://ai.api:8080
+      - UserService__BaseUrl=http://user.api:8080
+    volumes:
+      - post-uploads:/app/uploads
     depends_on:
       - post_postgres
       - user.api
-        
+      - ai.api
+
+  ai.api:
+    image: ${DOCKER_REGISTRY-}aiapi
+    build:
+      context: .
+      dockerfile: AI.API/Dockerfile
+      args:
+        DOTNET_ASPNET_IMAGE: ${DOTNET_ASPNET_IMAGE:-mcr.microsoft.com/dotnet/aspnet:8.0}
+        DOTNET_SDK_IMAGE: ${DOTNET_SDK_IMAGE:-mcr.microsoft.com/dotnet/sdk:8.0}
+    ports:
+      - "8083:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+
+  geo.api:
+    image: ${DOCKER_REGISTRY-}geoapi
+    build:
+      context: .
+      dockerfile: Geo.API/Dockerfile
+      args:
+        DOTNET_ASPNET_IMAGE: ${DOTNET_ASPNET_IMAGE:-mcr.microsoft.com/dotnet/aspnet:8.0}
+        DOTNET_SDK_IMAGE: ${DOTNET_SDK_IMAGE:-mcr.microsoft.com/dotnet/sdk:8.0}
+    ports:
+      - "8082:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+      - ConnectionStrings__GeoDatabase=Host=post_postgres;Port=5432;Database=agroscout_posts;Username=postgres;Password=Rasher
+      - Authentication__Authority=http://authservice:8080
+    depends_on:
+      - post_postgres
+      - user.api
+
   user_postgres:
     image: postgres:16-alpine
     environment:
@@ -80,7 +130,6 @@ services:
 volumes:
   postgres-data:
   post-postgres-data:
-
-
+  post-uploads:
 
  

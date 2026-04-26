@@ -24,8 +24,19 @@ public class AuthController : ControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> Register([FromBody] RegisterUserRequest request, CancellationToken cancellationToken)
     {
-        await _userService.RegisterAsync(request, cancellationToken);
-        return CreatedAtAction(nameof(Register), null);
+        try
+        {
+            await _userService.RegisterAsync(request, cancellationToken);
+            return CreatedAtAction(nameof(Register), null);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 
     [HttpPost("login")]
@@ -44,13 +55,10 @@ public class AuthController : ControllerBase
         });
     }
 
-	[Authorize(Policy = IdentityServerConstants.LocalApi.PolicyName)]
-	[HttpGet("me")]
-	public IActionResult Me()
-	{
-		return Ok("Token works");
-	}
-	[AllowAnonymous]
-	[HttpGet("ping")]
-	public IActionResult Ping() => Ok("pong");
+    [Authorize(Policy = IdentityServerConstants.LocalApi.PolicyName)]
+    [HttpGet("me")]
+    public IActionResult Me()
+    {
+        return Ok("Token works");
+    }
 }

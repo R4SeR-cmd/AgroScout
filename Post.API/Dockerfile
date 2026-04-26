@@ -1,9 +1,11 @@
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+ARG DOTNET_ASPNET_IMAGE=mcr.microsoft.com/dotnet/aspnet:8.0
+ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:8.0
+FROM ${DOTNET_ASPNET_IMAGE} AS base
 USER app
 WORKDIR /app
 EXPOSE 8080
 
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM ${DOTNET_SDK_IMAGE} AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["Post.API/Post.API.csproj", "Post.API/"]
@@ -20,5 +22,8 @@ RUN dotnet publish "Post.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:
 
 FROM base AS final
 WORKDIR /app
+USER root
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Post.API.dll"]
+COPY Post.API/docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN sed -i 's/\r$//' /app/docker-entrypoint.sh && chmod +x /app/docker-entrypoint.sh
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
