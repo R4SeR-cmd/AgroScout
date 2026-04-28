@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Geo.DAL\Geo.DAL.csproj" />
+  </ItemGroup>
+
 </Project>

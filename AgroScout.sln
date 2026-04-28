@@ -36,6 +36,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AI.BLL", "AI.BLL\AI.BLL.csp
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AI.DAL", "AI.DAL\AI.DAL.csproj", "{0958D473-98CB-44BA-BD43-5D4BACADF13E}"
 EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{5738C4A6-AD7A-42E5-A056-FC28AB06E068}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -90,6 +92,10 @@ Global
 		{0958D473-98CB-44BA-BD43-5D4BACADF13E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0958D473-98CB-44BA-BD43-5D4BACADF13E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0958D473-98CB-44BA-BD43-5D4BACADF13E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5738C4A6-AD7A-42E5-A056-FC28AB06E068}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5738C4A6-AD7A-42E5-A056-FC28AB06E068}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5738C4A6-AD7A-42E5-A056-FC28AB06E068}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5738C4A6-AD7A-42E5-A056-FC28AB06E068}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
