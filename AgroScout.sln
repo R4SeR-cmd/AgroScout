@@ -1,4 +1,4 @@
-Microsoft Visual Studio Solution File, Format Version 12.00
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.34928.147
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -37,6 +37,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AI.DAL", "AI.DAL\AI.DAL.csproj", "{0958D473-98CB-44BA-BD43-5D4BACADF13E}"
 EndProject
 Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{5738C4A6-AD7A-42E5-A056-FC28AB06E068}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgroScout.UnitTests", "AgroScout.UnitTests\AgroScout.UnitTests.csproj", "{96FDF018-1608-48DA-9C09-529B37E81340}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -96,6 +98,10 @@ Global
 		{5738C4A6-AD7A-42E5-A056-FC28AB06E068}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5738C4A6-AD7A-42E5-A056-FC28AB06E068}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5738C4A6-AD7A-42E5-A056-FC28AB06E068}.Release|Any CPU.Build.0 = Release|Any CPU
+		{96FDF018-1608-48DA-9C09-529B37E81340}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{96FDF018-1608-48DA-9C09-529B37E81340}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{96FDF018-1608-48DA-9C09-529B37E81340}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{96FDF018-1608-48DA-9C09-529B37E81340}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
